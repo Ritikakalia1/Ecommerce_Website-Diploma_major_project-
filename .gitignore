@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+
+# Django stuff
+*.pyc
+__pycache__/
+db.sqlite3
+*.log
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

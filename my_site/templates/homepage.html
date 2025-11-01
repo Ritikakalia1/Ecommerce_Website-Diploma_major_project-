@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}Home{% endblock title %}
+
+ <!-- Here are the CSS files for this page. -->
+{% block css %}
+<link rel="stylesheet" href="{% static 'styles/pages/homepage.css' %}">
+{% endblock css %}
+
+{% block header %}
+<nav>
+  <div class="amazon-header" style="z-index:1;">
+    <div class="amazon-header-left-section">
+      <a href="/homepage" class="header-link">
+        <img class="amazon-logo"
+          src="{% static 'images/Amazon-removebg-preview.png' %}">
+        <img class="amazon-mobile-logo"
+          src="{% static 'images/mobileAmazon-removebg-preview.png' %}"> 
+      </a>
+    </div>
+
+    <div class="amazon-header-middle-section">
+      <input class="search-bar" type="text" placeholder="Search">
+
+      <button class="search-button">
+        <img class="search-icon" src="{% static 'images/icons/search-icon.png' %}">
+      </button>
+    </div>
+
+    <div class="amazon-header-right-section">
+      <!-- New fields for return and order -->
+      <a class="return-order-fields header-link" href="{% url 'orders' %}">
+        <span class="return-field">Returns</span>
+        <span class="order-field">& Orders</span>
+      </a>
+      <a class="orders-link header-link" href="{% url 'logout' %}">
+        <span class="returns-text">LOG -</span>
+        <span class="orders-text">OUT</span>
+      </a>
+
+      <a class="signin-link header-link" href="{% url 'contact' %}">
+        <span class="sigin-text">Hello, you can</span>
+        <span class="account-text">Contact US here</span>
+      </a>
+
+      <a class="cart-link header-link" href="{% url 'checkout' %}">
+        <img class="cart-icon" src="{% static 'images/icons/cart-icon.png' %}">
+        <div class="cart-quantity js-cart-quantity" id="cart-quantity">{{cart_count}}</div>
+        <div class="cart-text">Cart</div>
+      </a> 
+    </div>
+  </div>
+</nav>
+{% endblock header %}
+
+{% block body %}
+<div class="container-fluid  px-0" style="margin-top:5rem";>
+  <div id="carouselExampleIndicators" class="carousel slide">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{% static 'images/carousels/img1.webp' %}" class="d-block w-100" alt="...">
+      </div>
+      <div class="carousel-item">
+        <img src="{% static 'images/carousels/img2.webp' %}" class="d-block w-100" alt="...">
+      </div>
+      <div class="carousel-item">
+        <img src="{% static 'images/carousels/img3.webp' %}" class="d-block w-100" alt="...">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+    <div class="alert alert-warning alert-dismissible fade show" style="margin-top:50px;"role="alert">
+      <strong>Welcome {{request.user}} ! Explore our wide range of products and enjoy a seamless shopping experience.</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="text" style="margin-top: 48px; font-size: 32px; text-align: center;">
+        Discover Our Range of Products
+    </div>
+
+    <div class="main">
+        <div class="products-grid js-products-grid">
+            <!-- Loop through products and display details -->
+            {% for product in products %}
+            <div class="product-container">
+                <div class="product-image-container">
+                    <img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+                </div>
+                <div class="product-name limit-text-to-2-lines">
+                    {{ product.name }}
+                </div>
+                <div class="product-rating-container">
+                    <img class="product-rating-stars" src="{% static 'images/ratings/' %}{{ product.rating_image }}">
+                    <div class="product-rating-count link-primary">
+                        {{ product.rating_count }}
+                    </div>
+                </div>
+                <div class="product-price">
+                    ₹{{ product.price_rupees }}
+                </div>
+                <div class="product-quantity-container">
+                    <!-- Product quantity selection -->
+                    <select class="js-quantity-selector" data-testid="quantity-selector">
+                        <option selected value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+                <div class="product-spacer"></div>
+                <div class="added-to-cart">
+                  <!-- Indicate if product is added to cart -->
+                </div>
+                <form action="{% url 'add_to_cart'  product.id %}" method="post" class="add-to-cart-form">
+                  {% csrf_token %}
+                  <button class="add-to-cart-button button-primary" type="submit">Add to Cart</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock body %}
+
+
+{% block footer %}
+<div class="footer">
+  <div class="foot-panel1 js-foot-panel1">
+    Back to top
+  </div>
+  <div class="foot-panel2">
+    
+        <ul class="list-unstyled">
+          <h6>Quick Links</h6>
+          <li><a href="/homepage">Home</a></li>
+          <li><a href="/">Log In</a></li>
+          <li><a href="/signup">Sign Up</a></li>
+          <li><a href="/checkout">Checkout</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
+      
+        <ul class="list-unstyled">
+          <h6>Information</h6>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Returns & Orders</a></li>
+          <li><a href="#">Wish List</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      
+        <ul class="list-unstyled">
+          <h6>Contact</h6>
+          <li>Email: info@example.com</li>
+          <li>Phone: +123456789</li>
+          <li>Address: 123 Main Street, City, Country</li>
+        </ul>
+      </div>
+  
+      <div class="foot-panel3">
+          <img class="logo" src="{% static 'images/Amazon-removebg-preview.png' %}">  
+      </div>
+    
+      <div class="foot-panel4">
+        <div class="pages">
+          <a>Conditions of Use</a>
+          <a>Privacy Notice</a>
+        </div>
+        
+        <div class="copy-right">
+          © 1996-2024, StellerCart.com, Inc. or its affiliates
+        </div>
+      </div>
+</div>
+{% endblock footer %}
+
+{% block script %}
+<script>
+
+  // Function to fetch updated cart count
+  function fetchCartCount() {
+    fetch('/cart_count')
+    .then(response => response.json())
+    .then(data => {
+      // Update the cart count in the header
+      const cartCountElement = document.getElementById('cart-quantity');
+      if (cartCountElement) {
+        cartCountElement.textContent = data.cart_count;
+      }
+    })
+    .catch(error => {
+      console.error('Error fetching cart count:', error);
+    });
+  }
+  // Fetch updated cart count after successful addition
+  fetchCartCount();
+
+  
+  document.addEventListener("DOMContentLoaded", function() {
+    const addToCartButtons = document.querySelectorAll('.add-to-cart-button');
+    
+    // Add event listener to each "Add to Cart" button
+    addToCartButtons.forEach(function(button) {
+      button.addEventListener('click', function(event) {
+        // Prevent the default click behavior (scrolling to the top)
+        event.preventDefault();
+
+        // Submit the form asynchronously using fetch or XMLHttpRequest
+        const form = button.closest('.add-to-cart-form');
+        const formData = new FormData(form);
+        const url = form.action;
+
+        fetch(url, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-CSRFToken': '{{ csrf_token }}' // Replace {{ csrf_token }} with the actual CSRF token value
+          }
+        })
+        .then(response => {
+          if (response.ok) {
+            // Product added to cart successfully, fetch updated cart count
+            fetchCartCount();
+          } else {
+            // Handle errors if any
+            console.error('Failed to add product to cart');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+        });
+      });
+    });
+  });
+</script>
+{% endblock script %}

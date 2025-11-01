@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Sign Up {% endblock title %}
+
+{% block css %}
+  <!-- Here are the CSS files for this page. -->
+  <link rel="stylesheet" href="{% static 'styles/pages/AmazonLogin.css' %}">
+{% endblock css %}
+
+{% block header %}
+  <!-- Header -->
+  <div class="amazon-header" style="z-index: 1;">
+    <div class="amazon-header-left-section">
+      <a href="#" class="header-link">
+        <img class="amazon-logo" src="{% static 'images/Amazon-removebg-preview.png' %}">
+        <img class="amazon-mobile-logo" src="{% static 'images/mobileAmazon-removebg-preview.png' %}">
+      </a>
+    </div>
+    <div class="amazon-header-right-section">
+      <a class="cart-link header-link" href="{% url 'login' %}">
+        <div class="cart-text">LOG IN</div>
+      </a>
+    </div>
+  </div>
+{% endblock header %}
+
+{% block body %}
+  <section>
+    <div class="logo">
+      <img src="{% static 'images/Amazon-removebg-preview.png' %}">
+      <span>.in</span>
+    </div>
+
+    {% for message in messages %}
+    <div class="alert alert-warning alert-dismissible fade show" role="alert" style="margin-top: 10px; background-color: #ff869178; color: #ff0000; border-color: #ff0000;">
+      <strong>{{ message }}!</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+
+    <div class="card">
+      <h1 class="heading" style="margin-bottom: 8px;">Sign Up</h1>
+      <form method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
+        <div class="form">
+          <label for="username">Username:</label>
+          <input type="text" name="username" placeholder="Enter a unique username" required>
+
+          <label for="fname">First Name:</label>
+          <input type="text" name="fname" placeholder="Enter your First Name">
+
+          <label for="lname">Last Name:</label>
+          <input type="text" name="lname" placeholder="Enter your Last Name">
+
+          <label for="email">Email:</label>
+          <input type="email" name="email" placeholder="Enter your Email Id" required>
+
+          <label for="pass1">Password:</label>
+          <input type="password" name="pass1" placeholder="Enter your password" required>
+
+          <label for="pass2">Password Confirmation:</label>
+          <input type="password" name="pass2" placeholder="Re-enter your password" required>
+
+          <button class="continue" type="submit">Sign Up</button>
+        </div>
+      </form>
+      <p class="paragraph" style="margin-top:14px;">Already have an account? <a href="{% url 'login' %}">Log in.</a></p>
+    </div>
+  </section>
+{% endblock body %}

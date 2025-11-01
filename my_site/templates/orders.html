@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Orders{% endblock title %}
+
+{% block css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'styles/pages/orders.css' %}">
+{% endblock css %}
+
+{% block header %}
+<nav>
+  <div class="amazon-header" style="z-index:1;">
+    <div class="amazon-header-left-section">
+      <a href="/homepage" class="header-link">
+        <img class="amazon-logo"
+          src="{% static 'images/Amazon-removebg-preview.png' %}">
+        <img class="amazon-mobile-logo"
+          src="{% static 'images/mobileAmazon-removebg-preview.png' %}"> 
+      </a>
+    </div>
+
+    <div class="amazon-header-middle-section">
+      <input class="search-bar" type="text" placeholder="Search">
+
+      <button class="search-button">
+        <img class="search-icon" src="{% static 'images/icons/search-icon.png' %}">
+      </button>
+    </div>
+
+    <div class="amazon-header-right-section">
+      <!-- New fields for return and order -->
+      <a class="return-order-fields header-link" href="{% url 'orders' %}">
+        <span class="return-field">Returns</span>
+        <span class="order-field">& Orders</span>
+      </a>
+      <a class="orders-link header-link" href="{% url 'logout' %}">
+        <span class="returns-text">LOG -</span>
+        <span class="orders-text">OUT</span>
+      </a>
+
+      <a class="signin-link header-link" href="{% url 'contact' %}">
+        <span class="sigin-text">Hello, you can</span>
+        <span class="account-text">Contact US here</span>
+      </a>
+
+      <a class="cart-link header-link" href="{% url 'checkout' %}">
+        <img class="cart-icon" src="{% static 'images/icons/cart-icon.png' %}">
+        <div class="cart-quantity js-cart-quantity" id="cart-quantity">{{cart_count}}</div>
+        <div class="cart-text">Cart</div>
+      </a> 
+    </div>
+  </div>
+</nav>
+{% endblock header %}
+
+{% block body %}
+<div class="main">
+  <div class="page-title">Your Orders</div>
+
+  <div class="orders-grid">
+    {% for ordered_date, orders in grouped_orders.items %}
+    <div class="order-date-group">
+        {% comment %} <div class="order-date-title">{{ ordered_date }}</div> {% endcomment %}
+        {% for order in orders %}
+        <div class="order-container">
+            <div class="order-header">
+              <div class="order-header-left-section">
+                <div class="order-date">
+                  <div class="order-header-label">Order Placed:</div>
+                  <div>{{ order.ordered_date }}</div>
+                </div>
+                {% comment %} <div class="order-total">
+                  <div class="order-header-label">Total:</div>
+                  <div>${{ order.total_cost }}</div>
+                </div> {% endcomment %}
+              </div>
+
+              <div class="order-header-right-section">
+                {% comment %} <div class="order-header-label">Order ID:</div>
+                <div>{{ order.id }}</div> {% endcomment %}
+              </div>
+            </div>
+
+            <div class="order-details-grid">
+              <div class="product-image-container">
+                <img src="{{ order.product.image.url }}">
+              </div>
+
+              <div class="product-details">
+                <div class="product-name">
+                  {{ order.product.name }}
+                </div>
+                {% comment %} <div class="product-delivery-date">
+                  Arriving on: {{ order.ordered_date|date:'F j' }}
+                </div> {% endcomment %}
+                <div class="product-quantity">
+                  Quantity: {{ order.quantity }}
+                </div>
+              </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock body %}

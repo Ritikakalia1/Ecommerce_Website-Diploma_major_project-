@@ -1,0 +1,153 @@
+.logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.logo img{
+  width:140px;
+  height: 50px;
+  margin-top: 80px;
+}
+.logo span{
+  margin-top: 87px;
+  font-size:16px;
+}
+.card{
+  width: 364px;
+  /* height: 400px; */
+  padding:18px 20px;
+  display:flex;
+  justify-content:space-around;
+  flex-direction:column;
+  border:1px solid #ddd;
+  border-radius:4px;
+  margin: 15px auto 20px auto;
+}
+.card h1{
+  font-weight: lighter;
+  font-size:28px;
+  margin-top: 0px;
+}
+.card label{
+  font-size:14px;
+  font-weight: bold;
+  padding-left:2px;
+  padding-bottom:2px;
+  font-weight:700px;
+}
+.card input{
+  width: 320px;
+  height: 25px;
+  padding:3px 7px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  background-color:white;
+  border:1px solid #a6a6a6;
+  border-radius:3px;
+}
+.card input:focus{
+  outline: 0;
+  background-color:#eefbff;
+  border:1px solid #a6a6a6;
+  box-shadow: 0 0 5px rgba(9, 255, 247, 0.5); /* Add blue shadow effect */
+ 
+}
+
+.card button{
+  width: 320px;
+  height:31px;
+  margin-top:15px;
+  background-color:gold;
+  border:1px solid GOLD;
+  border-radius:5px;
+  cursor:pointer;
+  box-shadow:3px,4px 0 rgb(0,0,0,0.15);
+  transition: background-color 0.15s;
+}
+.card button:hover{
+  background-color: #eecd27;
+}
+
+.card p,.card p a{
+  font-size:14px;
+  line-height:1.5;
+}
+a{
+  text-decoration:none;
+  color:#0066c0;
+}
+.card a{
+  margin-top:10px;
+  font-size:14px;
+}
+.icon::before{
+  display:inline-block;
+  content:"";
+  border-top:4px solid transparent;
+  border-left:4px solid #949494;
+  border-bottom:4px solid transparent;
+  margin-right:10px;
+}
+.break p{
+  font-size:14px;
+  color:#767676;
+  font-weight:400;
+  position:relative;
+  display:inline-block;
+  background-color:#fff;
+  padding:0px 8px 0px 7px;
+  margin-top: 0px;
+}
+.break, .btn{
+  display:flex;
+  justify-content:center;
+}
+.break::before,.break::after{
+  content:"";
+  position:relative;
+  top:10px;
+  display:inline-block;
+  width:120px;
+  border-top: 1px solid #a6a6a6;
+}
+.btn button{
+  width: 348px;
+  padding-left: 20px;
+  padding-right: 20px;
+  height:31px;
+  margin:1px auto;
+  background-color: #fdd510;
+  border:1px solid #a6a6a6;
+  box-shadow:5px,8px 0 rgb(0,0,0,0.15);
+  border-radius:8px;
+  transition:background-color 0.15s;
+}
+.btn button:hover{
+  background-color: #e7e9ec;
+}
+footer .links{
+  display:flex;
+  justify-content:space-between;
+  width:250px;
+  margin: 28px auto 15px auto;
+}
+footer .links a{
+  font-size:12px;
+}
+footer::before{
+  content:"";
+  display:flex;
+  justify-content:center;
+  width:86%;
+  margin:auto;
+  height:44px;
+  margin-top:-25px;
+  border-top:1px solid transparent;
+  box-shadow:0 10px 15px -20px #333;
+} 
+footer p{
+  margin-bottom: 30px;
+  font-size:11px;
+  color:#555;
+  text-align:center;
+}
